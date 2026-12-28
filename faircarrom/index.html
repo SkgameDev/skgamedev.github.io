@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play carrom with me - Fair Carrom</title>
+<meta name="description" content="Your friend invites you to a board of carrom. Open Fair Carrom on your Android phone and play.">
+<meta property="og:title" content="Play carrom with me!">
+<meta property="og:description" content="Tap to join your friend's board in Fair Carrom.">
+<meta property="og:image" content="https://skgamedev.github.io/faircarrom/icon.png">
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: radial-gradient(circle at 50% 20%, #6A3A1C, #1A0D07 75%); color: #fff; font: 18px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 420px; background: #5A3019; border: 3px solid #E0A94E; border-radius: 22px; padding: 28px 22px 26px; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+  h1 { margin: 16px 0 4px; font-size: 27px; line-height: 1.2; color: #FFD98A; }
+  p { margin: 8px 0; color: #F0DCC0; }
+  a.go { display: block; margin: 22px 0 12px; padding: 17px; font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; background: linear-gradient(#2CC46C, #188A48); border: 3px solid #fff; border-radius: 16px; }
+  a.get { display: block; padding: 13px; font-weight: 700; color: #fff; text-decoration: none; background: #8A5326; border: 2px solid #fff; border-radius: 14px; }
+  .code { margin: 18px 0 0; padding: 12px; background: #2A140A; border-radius: 14px; }
+  .code b { display: block; font-size: 34px; letter-spacing: 2px; color: #FFC229; }
+  .small { font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Fair Carrom">
+  <h1 id="title">Your friend wants to play carrom with you!</h1>
+  <p id="text">Tap the button. The board opens and you play.</p>
+  <a class="go" id="go" href="https://play.google.com/store/apps/details?id=com.skgamedev.carrom">OPEN THE BOARD</a>
+  <a class="get" href="https://play.google.com/store/apps/details?id=com.skgamedev.carrom">Get the game (free)</a>
+  <div class="code" id="box"><span class="small">Or type this code in the game</span><b id="code"></b><span class="small">CHOOSE A GAME &rarr; INVITE A FRIEND &rarr; I HAVE A CODE</span></div>
+  <p class="small" id="after">New here? Get the game first, then come back and tap OPEN THE BOARD.</p>
+</main>
+<script>
+  // The code is only read here to open the game with it. Nothing is stored or sent.
+  var code = (location.search.match(/[?&]r=(\d{8})(?!\d)/) || [])[1], $ = function (i) { return document.getElementById(i); };
+  if (code) {
+    $("code").textContent = code.slice(0, 4) + " " + code.slice(4);
+    if (/Android/i.test(navigator.userAgent)) $("go").href = "intent://play/" + code + "#Intent;scheme=faircarrom;package=com.skgamedev.carrom;S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=com.skgamedev.carrom") + ";end";
+    else { $("text").textContent = "Fair Carrom is a game for Android phones. Open this link on one."; $("go").style.display = "none"; $("after").style.display = "none"; }
+  } else { $("title").textContent = "Fair Carrom"; $("text").textContent = "Carrom against the computer or your friends."; $("go").style.display = "none"; $("box").style.display = "none"; $("after").style.display = "none"; }
+</script>
+</body>
+</html>
